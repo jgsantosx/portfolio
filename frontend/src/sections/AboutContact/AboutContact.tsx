@@ -23,8 +23,42 @@ export function AboutContact() {
           <div className="contact-panel">
             <form
               className="contact-form"
-              onSubmit={(event) => event.preventDefault()}
+              action="https://api.web3forms.com/submit"
+              method="POST"
             >
+              <input
+                type="hidden"
+                name="access_key"
+                value="281bd678-9c91-4eb9-96f9-d406c2115115"
+              />
+
+              <input
+                type="hidden"
+                name="subject"
+                value="Novo contato pelo portfólio"
+              />
+
+              <input
+                type="hidden"
+                name="from_name"
+                value="Portfólio João Gabriel"
+              />
+
+              <input
+                type="checkbox"
+                name="botcheck"
+                className="hidden"
+                style={{ display: "none" }}
+                tabIndex={-1}
+                autoComplete="off"
+              />
+
+              <input
+                type="hidden"
+                name="redirect"
+                value={`${window.location.origin}${window.location.pathname}#contact`}
+              />
+
               <div className="contact-form__field">
                 <label htmlFor="name">
                   Nome

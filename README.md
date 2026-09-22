@@ -66,7 +66,6 @@ O frontend possui uma identidade visual dark, com foco em uma interface moderna,
 
 ```text
 portfolio/
-├── backend/
 ├── frontend/
 │   ├── public/
 │   │   ├── images/
@@ -75,21 +74,29 @@ portfolio/
 │   │
 │   ├── src/
 │   │   ├── components/
+│   │   │   ├── Navbar/
+│   │   │   └── Footer/
+│   │   │
 │   │   ├── sections/
+│   │   │   ├── Hero/
+│   │   │   ├── About/
+│   │   │   ├── Experience/
+│   │   │   ├── Projects/
+│   │   │   ├── Skills/
+│   │   │   └── AboutContact/
+│   │   │
 │   │   ├── styles/
+│   │   │   └── global.css
+│   │   │
 │   │   ├── App.tsx
 │   │   └── main.tsx
 │   │
 │   ├── index.html
 │   ├── package.json
-│   └── vite.config.js
+│   └── vite.config.ts
 │
 ├── .gitignore
-├── docker-compose.yml
 └── README.md
-```
-
----
 
 ## Executando localmente
 
@@ -208,6 +215,8 @@ Depois, esta imagem pode ser exibida no README usando:
 
 ## Contato
 
+O formulário de contato é integrado ao Web3Forms e permite o envio de mensagens diretamente para o e-mail configurado.
+
 **João Gabriel**
 
 GitHub:  
@@ -218,7 +227,6 @@ https://www.linkedin.com/in/jgsantosx/
 
 Portfólio:  
 https://portfoliojoao.forgedevapps.com/
-
 ---
 
 <p align="center">

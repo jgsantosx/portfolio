@@ -2,6 +2,7 @@
   background: transparent;
   padding-top: 4.5rem;
   padding-bottom: 4.5rem;
+  scroll-margin-top: var(--navbar-height);
 }
 
 .about-contact__heading {
