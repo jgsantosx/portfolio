@@ -7,14 +7,14 @@ export function Footer() {
     <footer className="footer">
       <div className="container footer__content">
         <p className="footer__copyright">
-          © {currentYear} João Gabriel. Todos os direitos reservados.
+          © {currentYear} João Gabriel
         </p>
 
         <div className="footer__links">
           <a
             href="https://github.com/Jgsantosx"
             target="_blank"
-            rel="noreferrer"
+            rel="noopener noreferrer"
           >
             GitHub
           </a>
@@ -22,7 +22,7 @@ export function Footer() {
           <a
             href="https://www.linkedin.com/in/jgsantosx/"
             target="_blank"
-            rel="noreferrer"
+            rel="noopener noreferrer"
           >
             LinkedIn
           </a>

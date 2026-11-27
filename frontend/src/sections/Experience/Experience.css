@@ -1,71 +1,14 @@
-.experience {
-  position: relative;
-
-  overflow: hidden;
-
-  background: transparent;
-}
-
-.experience__heading {
-  max-width: 760px;
-  margin: 0 auto 3.5rem;
-  text-align: center;
-}
-
-.experience__badge {
-  display: inline-flex;
-
-  align-items: center;
-
-  margin-bottom: 1rem;
-
-  padding: 0.45rem 0.8rem;
-
-  border: 1px solid rgba(245, 166, 35, 0.25);
-
-  border-radius: 999px;
-
-  background: rgba(245, 166, 35, 0.06);
-
-  color: var(--color-accent);
-
-  font-size: 0.72rem;
-
-  font-weight: 700;
-
-  letter-spacing: 0.12em;
-}
-
-.experience__title {
-  margin-bottom: 1.25rem;
-
-  color: var(--color-text-primary);
-
-  font-size: clamp(2.5rem, 5vw, 4rem);
-
-  font-weight: 700;
-
-  letter-spacing: 0.04em;
-}
-
-.experience__description {
-  max-width: 650px;
-
-  margin: 0 auto;
-
-  color: var(--color-text-secondary);
-
-  font-size: 1.10rem;
-
-  line-height: 1.8;
-}
-
-/* COLUNAS */
+/*
+  EXPERIÊNCIA E FORMAÇÃO
+  Formato de currículo: período, cargo, empresa e descrição.
+  A linha à esquerda apenas agrupa os itens de cada coluna.
+*/
 
 .experience__columns {
   display: grid;
 
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
 
   gap: 4rem;
 
@@ -77,471 +20,103 @@
 }
 
 .experience__column-title {
-  margin-bottom: 2rem;
+  margin-bottom: 1.75rem;
 
-  color: var(--color-text-primary);
+  color: var(--color-text-secondary);
 
-  font-size: 1.25rem;
-
+  font-size: 1rem;
   font-weight: 600;
 
-  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
 }
 
-.experience__column-title::after {
-  content: "";
-
-  display: block;
-
-  width: 42px;
-
-  height: 2px;
-
-  margin-top: 0.7rem;
-
-  background: var(--color-accent);
-}
-
-/* TIMELINE */
+/* LISTA */
 
 .timeline {
-  position: relative;
-
   display: grid;
 
-   gap: 1.9rem;
+  gap: 2.25rem;
 
-  padding-left: 2.4rem;
-}
+  padding-left: 1.5rem;
 
-.timeline::before {
-  content: "";
-
-  position: absolute;
-
-  top: 0.6rem;
-
-  bottom: 0;
-
-  left: 7px;
-
-  width: 2px;
-
-  background:
-    linear-gradient(
-      to bottom,
-      var(--color-accent),
-      rgba(245, 166, 35, 0.18),
-      transparent
-    );
+  border-left: 1px solid var(--color-border);
 }
 
 .timeline__item {
-  position: relative;
-}
-
-.timeline__node {
-  position: absolute;
-
-  top: 1.8rem;
-
-  left: -2.43rem;
-
-  width: 15px;
-
-  height: 15px;
-
-  border: 3px solid var(--color-surface);
-
-  border-radius: 50%;
-
-  background: var(--color-background);
-
-  box-shadow:
-    0 0 0 2px var(--color-accent),
-    0 0 14px rgba(245, 166, 35, 0.35);
-
-  z-index: 2;
-
-  transition:
-    background 0.25s ease,
-    box-shadow 0.25s ease;
-}
-
-.timeline__item:hover .timeline__node {
-  background: var(--color-accent);
-
-  box-shadow:
-    0 0 0 2px var(--color-accent),
-    0 0 20px rgba(245, 166, 35, 0.5);
-}
-
-/* CARD */
-
-.timeline__card {
-  position: relative;
-
-  padding: 1.5rem;
-
-  border: 1px solid var(--color-border);
-
-  border-radius: 12px;
-
-  background:
-    linear-gradient(
-      145deg,
-      rgba(255, 255, 255, 0.025),
-      rgba(255, 255, 255, 0.01)
-    ),
-    var(--color-surface);
-
-  box-shadow:
-    0 12px 30px rgba(0, 0, 0, 0.18);
-
-  transition:
-    transform 0.3s ease,
-    border-color 0.3s ease,
-    box-shadow 0.3s ease,
-    background 0.3s ease;
-}
-
-.timeline__card::before {
-  content: "";
-
-  position: absolute;
-
-  top: 0;
-
-  left: 10%;
-
-  right: 10%;
-
-  height: 2px;
-
-  border-radius: 0 0 999px 999px;
-
-  background: var(--color-accent);
-
-  transform: scaleX(0);
-
-  opacity: 0;
-
-  transition:
-    transform 0.35s ease,
-    opacity 0.35s ease;
-}
-
-.timeline__item:hover .timeline__card {
-  transform: translateY(-5px);
-
-  border-color: rgba(245, 166, 35, 0.45);
-
-  background:
-    linear-gradient(
-      145deg,
-      rgba(245, 166, 35, 0.045),
-      rgba(255, 255, 255, 0.01)
-    ),
-    var(--color-surface);
-
-  box-shadow:
-    0 18px 40px rgba(0, 0, 0, 0.28),
-    0 0 24px rgba(245, 166, 35, 0.05);
-}
-
-.timeline__item:hover .timeline__card::before {
-  transform: scaleX(1);
-
-  opacity: 1;
-}
-
-/* CABEÇALHO DO CARD */
-
-.timeline__top {
-  display: flex;
-
-  justify-content: space-between;
-
-  align-items: flex-start;
-
-  gap: 1rem;
-
-  margin-bottom: 1.25rem;
-}
-
-.timeline__identity {
-  display: flex;
-
-  align-items: flex-start;
-
-  gap: 0.9rem;
-
   min-width: 0;
 }
 
-.timeline__icon {
-  flex-shrink: 0;
+.timeline__period {
+  color: var(--color-text-secondary);
 
-  display: flex;
+  font-size: 0.8rem;
+  font-weight: 600;
 
-  align-items: center;
+  letter-spacing: 0.04em;
 
-  justify-content: center;
-
-  width: 52px;
-
-  height: 52px;
-
-  border: 1px solid rgba(245, 166, 35, 0.2);
-
-  border-radius: 10px;
-
-  background: rgba(245, 166, 35, 0.04);
-
-  font-size: 1.6rem;
-
-  transition:
-    transform 0.3s ease,
-    border-color 0.3s ease,
-    background 0.3s ease;
-}
-
-.timeline__item:hover .timeline__icon {
-  transform: scale(1.07);
-
-  border-color: rgba(245, 166, 35, 0.45);
-
-  background: rgba(245, 166, 35, 0.08);
+  font-variant-numeric: tabular-nums;
 }
 
 .timeline__role {
-  margin: 0 0 0.35rem;
-
-  color: var(--color-text-primary);
-
-  font-family: var(--font-heading);
+  margin-top: 0.4rem;
 
   font-size: 1.3rem;
-
   font-weight: 600;
 
   line-height: 1.25;
-
-  text-transform: uppercase;
-
-  transition: color 0.25s ease;
-}
-
-.timeline__item:hover .timeline__role {
-  color: var(--color-accent);
 }
 
 .timeline__company {
-  display: inline-block;
+  margin-top: 0.25rem;
 
-  color: var(--color-text-secondary);
+  color: var(--color-text-primary);
 
-  font-size: 0.78rem;
-
+  font-size: 0.92rem;
   font-weight: 500;
-
-  line-height: 1.4;
 }
 
-/* BADGES */
-
-.timeline__badges {
-  display: flex;
-
-  flex-wrap: wrap;
-
-  justify-content: flex-end;
-
-  gap: 0.45rem;
-
-  flex-shrink: 0;
-}
-
-.timeline__period,
-.timeline__current,
 .timeline__status {
-  display: inline-flex;
-
-  align-items: center;
-
-  gap: 0.4rem;
-
-  padding: 0.4rem 0.6rem;
-
-  border-radius: 6px;
-
-  font-size: 0.66rem;
-
-  font-weight: 700;
-
-  letter-spacing: 0.06em;
-
-  white-space: nowrap;
-}
-
-.timeline__period {
-  border: 1px solid var(--color-border);
-
-  background: rgba(0, 0, 0, 0.18);
-
   color: var(--color-text-secondary);
+
+  font-weight: 400;
 }
-
-.timeline__current,
-.timeline__status {
-  border: 1px solid rgba(34, 197, 94, 0.35);
-  background: rgba(34, 197, 94, 0.08);
-  color: #4ade80;
-
-  text-transform: uppercase;
-}
-
-.timeline__pulse {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-
-  background: #4ade80;
-
-  box-shadow:
-    0 0 8px rgba(74, 222, 128, 0.65);
-
-  animation: timelinePulse 1.5s ease-in-out infinite;
-}
-
-/* TEXTO */
 
 .timeline__description {
-  color: #aeb2b9;
+  max-width: 62ch;
 
-  font-size: 1rem;
+  margin-top: 0.75rem;
+
+  color: var(--color-text-body);
+
+  font-size: 0.98rem;
   line-height: 1.75;
 
-  overflow-wrap: anywhere;
-}
-
-/* ANIMAÇÃO */
-
-@keyframes timelinePulse {
-  0%,
-  100% {
-    opacity: 1;
-
-    transform: scale(1);
-  }
-
-  50% {
-    opacity: 0.45;
-
-    transform: scale(0.85);
-  }
+  overflow-wrap: break-word;
 }
 
 /* TABLET */
 
-@media (max-width: 1100px) {
+@media (max-width: 900px) {
   .experience__columns {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
 
-    gap: 4rem;
-  }
-}
-
-@media (max-width: 700px) {
-  .experience__heading {
-    margin-bottom: 3rem;
-  }
-
-  .timeline {
-    padding-left: 2rem;
-  }
-
-  .timeline__node {
-    left: -2.03rem;
-  }
-
-  .timeline__top {
-    flex-direction: column;
-  }
-
-  .timeline__badges {
-    justify-content: flex-start;
-  }
-
-  .timeline__card {
-    padding: 1.3rem;
+    gap: 3rem;
   }
 }
 
 /* MOBILE PEQUENO */
 
 @media (max-width: 480px) {
-  .experience__title {
-    font-size: 2.35rem;
-  }
-
-  .experience__description {
-    font-size: 0.95rem;
-  }
-
   .timeline {
-    padding-left: 1.6rem;
-  }
-
-  .timeline::before {
-    left: 4px;
-  }
-
-  .timeline__node {
-    left: -1.76rem;
-
-    width: 13px;
-
-    height: 13px;
-  }
-
-  .timeline__identity {
-    gap: 0.75rem;
-  }
-
-  .timeline__icon {
-    width: 46px;
-
-    height: 46px;
-
-    font-size: 1.4rem;
+    padding-left: 1.1rem;
   }
 
   .timeline__role {
-    font-size: 1.12rem;
-  }
-
-  .timeline__card {
-    padding: 1.15rem;
+    font-size: 1.15rem;
   }
 
   .timeline__description {
-    font-size: 0.88rem;
-  }
-}
-
-/* ACESSIBILIDADE */
-
-@media (prefers-reduced-motion: reduce) {
-  .timeline__pulse {
-    animation: none;
-  }
-
-  .timeline__node,
-  .timeline__card,
-  .timeline__card::before,
-  .timeline__icon,
-  .timeline__role {
-    transition: none;
+    font-size: 0.93rem;
   }
 }

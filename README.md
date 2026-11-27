@@ -47,8 +47,6 @@ O frontend possui uma identidade visual dark, com foco em uma interface moderna,
   <img src="https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white" />
   <img src="https://img.shields.io/badge/Vite-646CFF?style=flat-square&logo=vite&logoColor=white" />
   <img src="https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css3&logoColor=white" />
-  <img src="https://img.shields.io/badge/Framer%20Motion-0055FF?style=flat-square&logo=framer&logoColor=white" />
-  <img src="https://img.shields.io/badge/Axios-5A29E4?style=flat-square&logo=axios&logoColor=white" />
 </p>
 
 ### Ferramentas
@@ -83,7 +81,7 @@ portfolio/
 │   │   │   ├── Experience/
 │   │   │   ├── Projects/
 │   │   │   ├── Skills/
-│   │   │   └── AboutContact/
+│   │   │   └── Contact/
 │   │   │
 │   │   ├── styles/
 │   │   │   └── global.css
@@ -214,8 +212,6 @@ Depois, esta imagem pode ser exibida no README usando:
 ---
 
 ## Contato
-
-O formulário de contato é integrado ao Web3Forms e permite o envio de mensagens diretamente para o e-mail configurado.
 
 **João Gabriel**
 

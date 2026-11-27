@@ -1,87 +1,140 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+
+import {
+  projects,
+  projectStatusLabel,
+  type Project,
+} from "./projectsData";
+
 import "./Projects.css";
 
-type Project = {
-  id: number;
-  title: string;
-  description: string;
-  details: string;
-  image: string;
-  techs: string[];
-  github?: string;
-  link?: string;
-  video?: string;
-  containImage?: boolean;
+const GITHUB_PROFILE_URL = "https://github.com/Jgsantosx";
+
+/* Elementos que podem receber foco dentro do modal */
+const FOCUSABLE_SELECTOR =
+  'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
+type ProjectLink = {
+  label: string;
+  href: string;
 };
 
-const projects: Project[] = [
-  {
-    id: 1,
-    title: "Sistema de Inventário Doméstico",
-    description:
-      "Plataforma para controle de itens, organização de dados e visualização de informações de forma centralizada.",
-    details:
-      "Aplicação desenvolvida para organizar e controlar itens de um ambiente doméstico de forma centralizada.\n\nO projeto envolve organização de dados, persistência de informações e uma interface voltada para consulta e gerenciamento dos registros.",
-    image: "/images/projects/inventario.jpg",
-    techs: ["Python", "PostgreSQL", "Docker"],
-    github: "#",
-  },
-  {
-    id: 2,
-    title: "Monitoramento Bancário",
-    description:
-      "Automação para extração, organização e análise de despesas bancárias com integração entre serviços.",
-    details:
-      "Projeto de automação voltado para coleta e organização de informações financeiras.\n\nA proposta é reduzir tarefas manuais e permitir que os dados sejam processados e estruturados automaticamente para análise.",
-    image: "/images/projects/bancario.jpg",
-    techs: ["Python", "Gmail API", "Automação"],
-    github: "#",
-  },
-  {
-    id: 3,
-    title: "Automação de Rotinas Corporativas",
-    description:
-      "Fluxos automatizados para reduzir tarefas repetitivas e melhorar a eficiência de processos internos.",
-    details:
-      "Conjunto de automações criado para reduzir atividades repetitivas em processos corporativos.\n\nOs fluxos foram pensados para aumentar produtividade, padronizar tarefas e diminuir intervenções manuais.",
-    image: "/images/projects/automacao.jpg",
-    techs: ["Power Automate", "RPA", "Automação"],
-    github: "#",
-  },
-];
+function getProjectLinks(project: Project): ProjectLink[] {
+  const links = [
+    { label: "Ver código", href: project.githubUrl },
+    { label: "Abrir demo", href: project.demoUrl },
+    { label: "Ver vídeo", href: project.videoUrl },
+  ];
+
+  return links.filter((link): link is ProjectLink =>
+    Boolean(link.href),
+  );
+}
+
+function hasDetails(project: Project) {
+  return Boolean(
+    project.problem ||
+      project.solution ||
+      project.technicalDecisions?.length,
+  );
+}
 
 export function Projects() {
   const [selectedProject, setSelectedProject] =
     useState<Project | null>(null);
 
+  const dialogRef = useRef<HTMLDivElement>(null);
+
+  // Elemento que abriu o modal; recebe o foco de volta ao fechar
+  const triggerRef = useRef<HTMLElement | null>(null);
+
+  function openProject(project: Project, trigger: HTMLElement) {
+    triggerRef.current = trigger;
+    setSelectedProject(project);
+  }
+
+  function closeProject() {
+    setSelectedProject(null);
+  }
+
+  /*
+    Enquanto o modal está aberto:
+    - trava o scroll da página;
+    - move o foco para o diálogo;
+    - Escape fecha;
+    - Tab / Shift+Tab circulam apenas dentro do diálogo.
+    Ao fechar, o foco volta para quem abriu o modal.
+  */
   useEffect(() => {
-    if (selectedProject) {
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "";
+    if (!selectedProject) {
+      return;
     }
 
+    const dialog = dialogRef.current;
+    const trigger = triggerRef.current;
+
+    document.body.style.overflow = "hidden";
+    dialog?.focus();
+
+    function handleKeyDown(event: KeyboardEvent) {
+      if (event.key === "Escape") {
+        setSelectedProject(null);
+        return;
+      }
+
+      if (event.key !== "Tab" || !dialog) {
+        return;
+      }
+
+      const focusable = Array.from(
+        dialog.querySelectorAll<HTMLElement>(
+          FOCUSABLE_SELECTOR,
+        ),
+      );
+
+      if (focusable.length === 0) {
+        event.preventDefault();
+        dialog.focus();
+        return;
+      }
+
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      const active = document.activeElement;
+      const focusIsOutside = !dialog.contains(active);
+
+      if (
+        event.shiftKey &&
+        (active === first ||
+          active === dialog ||
+          focusIsOutside)
+      ) {
+        event.preventDefault();
+        last.focus();
+      } else if (
+        !event.shiftKey &&
+        (active === last || focusIsOutside)
+      ) {
+        event.preventDefault();
+        first.focus();
+      }
+    }
+
+    document.addEventListener("keydown", handleKeyDown);
+
     return () => {
+      document.removeEventListener(
+        "keydown",
+        handleKeyDown,
+      );
       document.body.style.overflow = "";
+      trigger?.focus();
     };
   }, [selectedProject]);
 
-  useEffect(() => {
-    const handleEscape = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        setSelectedProject(null);
-      }
-    };
-
-    window.addEventListener("keydown", handleEscape);
-
-    return () => {
-      window.removeEventListener(
-        "keydown",
-        handleEscape,
-      );
-    };
-  }, []);
+  const modalLinks = selectedProject
+    ? getProjectLinks(selectedProject)
+    : [];
 
   return (
     <section
@@ -89,168 +142,104 @@ export function Projects() {
       id="projects"
     >
       <div className="container">
-        <div className="projects__heading">
-          <span className="projects__eyebrow">
-            PORTFÓLIO
-          </span>
-
-          <h2 className="projects__title">
-            PROJETOS
+        <div className="section-heading">
+          <h2 className="section-title">
+            Projetos
           </h2>
 
-          <p className="projects__description">
-            Soluções desenvolvidas para resolver
-            problemas reais com foco em automação,
-            organização de dados e aplicações
-            escaláveis.
-          </p>
+          {projects.length === 0 && (
+            <div className="projects__empty">
+              <p className="section-description">
+                Seção em construção: estou organizando meus projetos
+                para apresentá-los aqui com código, contexto e as
+                decisões técnicas por trás de cada um.
+              </p>
+
+              <a
+                href={GITHUB_PROFILE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="projects__empty-link"
+              >
+                Ver perfil no GitHub
+                <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          )}
         </div>
 
-        <div className="projects__grid">
-          {projects.map((project) => (
-            <article
-              className="project-card"
-              key={project.id}
-            >
-              <div className="project-card__image">
-                <img
-                  src={project.image}
-                  alt={`Preview do projeto ${project.title}`}
-                  loading="lazy"
-                  className={
-                    project.containImage
-                      ? "project-card__image-contain"
-                      : ""
-                  }
-                />
+        {projects.length > 0 && (
+          <div className="projects__grid">
+            {projects.map((project) => {
+              const links = getProjectLinks(project);
+              const showDetails = hasDetails(project);
 
-                <div className="project-card__overlay">
-                  {project.details && (
-                    <button
-                      type="button"
-                      className="project-card__action"
-                      onClick={() =>
-                        setSelectedProject(
-                          project,
-                        )
-                      }
-                      aria-label={`Ver detalhes técnicos de ${project.title}`}
-                      title="Detalhes técnicos"
-                    >
-                      <span aria-hidden="true">
-                        ≡
-                      </span>
-                    </button>
+              return (
+                <article
+                  className="project-card"
+                  key={project.id}
+                >
+                  {project.image && (
+                    <div className="project-card__image">
+                      <img
+                        src={project.image.src}
+                        alt={project.image.alt}
+                        loading="lazy"
+                      />
+                    </div>
                   )}
 
-                  {project.github &&
-                    project.github !== "#" && (
-                      <a
-                        href={project.github}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="project-card__action"
-                        aria-label={`Ver código de ${project.title}`}
-                        title="Ver código"
-                      >
-                        <span aria-hidden="true">
-                          &lt;/&gt;
-                        </span>
-                      </a>
+                  <div className="project-card__content">
+                    <span className="project-card__status">
+                      {projectStatusLabel[project.status]}
+                    </span>
+
+                    <h3>{project.title}</h3>
+
+                    <p>{project.description}</p>
+
+                    <ul className="project-card__techs">
+                      {project.technologies.map((tech) => (
+                        <li key={tech}>{tech}</li>
+                      ))}
+                    </ul>
+
+                    {(showDetails || links.length > 0) && (
+                      <div className="project-card__actions">
+                        {showDetails && (
+                          <button
+                            type="button"
+                            onClick={(event) =>
+                              openProject(
+                                project,
+                                event.currentTarget,
+                              )
+                            }
+                          >
+                            Detalhes
+                            <span aria-hidden="true">→</span>
+                          </button>
+                        )}
+
+                        {links.map((link) => (
+                          <a
+                            key={link.label}
+                            href={link.href}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                          >
+                            {link.label}
+                            <span aria-hidden="true">↗</span>
+                          </a>
+                        ))}
+                      </div>
                     )}
-
-                  {project.link && (
-                    <a
-                      href={project.link}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="project-card__action"
-                      aria-label={`Abrir ${project.title}`}
-                      title="Abrir projeto"
-                    >
-                      <span aria-hidden="true">
-                        ↗
-                      </span>
-                    </a>
-                  )}
-
-                  {project.video && (
-                    <a
-                      href={project.video}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="project-card__action"
-                      aria-label={`Assistir demonstração de ${project.title}`}
-                      title="Ver demonstração"
-                    >
-                      <span aria-hidden="true">
-                        ▶
-                      </span>
-                    </a>
-                  )}
-                </div>
-              </div>
-
-              <div className="project-card__content">
-                <span className="project-card__number">
-                  {String(project.id).padStart(
-                    2,
-                    "0",
-                  )}
-                </span>
-
-                <h3>{project.title}</h3>
-
-                <p>
-                  {project.description}
-                </p>
-
-                <ul className="project-card__techs">
-                  {project.techs.map((tech) => (
-                    <li key={tech}>
-                      {tech}
-                    </li>
-                  ))}
-                </ul>
-
-                <div className="project-card__mobile-actions">
-                  <button
-                    type="button"
-                    onClick={() =>
-                      setSelectedProject(project)
-                    }
-                  >
-                    Detalhes
-                    <span>→</span>
-                  </button>
-
-                  {project.github &&
-                    project.github !== "#" && (
-                      <a
-                        href={project.github}
-                        target="_blank"
-                        rel="noreferrer"
-                      >
-                        Código
-                        <span>↗</span>
-                      </a>
-                    )}
-
-                  {project.link && (
-                    <a
-                      href={project.link}
-                      target="_blank"
-                      rel="noreferrer"
-                    >
-                      Visitar
-                      <span>↗</span>
-                    </a>
-                  )}
-                </div>
-              </div>
-            </article>
-          ))}
-        </div>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        )}
       </div>
 
       {selectedProject && (
@@ -262,114 +251,115 @@ export function Projects() {
               event.target ===
               event.currentTarget
             ) {
-              setSelectedProject(null);
+              // Impede o navegador de mover o foco para o <body>
+              // depois que o foco já voltou para quem abriu o modal.
+              event.preventDefault();
+              closeProject();
             }
           }}
         >
           <div
+            ref={dialogRef}
             className="project-modal__content"
             role="dialog"
             aria-modal="true"
             aria-labelledby="project-modal-title"
+            tabIndex={-1}
           >
             <button
               type="button"
               className="project-modal__close"
-              onClick={() =>
-                setSelectedProject(null)
-              }
+              onClick={closeProject}
               aria-label="Fechar detalhes do projeto"
             >
               ×
             </button>
 
-            <div className="project-modal__image">
-              <img
-                src={selectedProject.image}
-                alt={`Preview do projeto ${selectedProject.title}`}
-                className={
-                  selectedProject.containImage
-                    ? "project-modal__image-contain"
-                    : ""
-                }
-              />
-            </div>
+            {selectedProject.image && (
+              <div className="project-modal__image">
+                <img
+                  src={selectedProject.image.src}
+                  alt={selectedProject.image.alt}
+                />
+              </div>
+            )}
 
             <div className="project-modal__body">
-              <span className="project-modal__eyebrow">
-                DETALHES TÉCNICOS
-              </span>
+              <div className="project-modal__header">
+                <span className="project-modal__eyebrow">
+                  {projectStatusLabel[selectedProject.status]}
+                </span>
 
-              <h3 id="project-modal-title">
-                {selectedProject.title}
-              </h3>
+                <h3 id="project-modal-title">
+                  {selectedProject.title}
+                </h3>
+              </div>
 
               <div className="project-modal__description">
-                {selectedProject.details
-                  .split("\n\n")
-                  .map(
-                    (
-                      paragraph,
-                      index,
-                    ) => (
-                      <p key={index}>
-                        {paragraph}
-                      </p>
-                    ),
+                <p>{selectedProject.description}</p>
+
+                {selectedProject.problem && (
+                  <div className="project-modal__block">
+                    <h4>Problema</h4>
+                    <p>{selectedProject.problem}</p>
+                  </div>
+                )}
+
+                {selectedProject.solution && (
+                  <div className="project-modal__block">
+                    <h4>Solução</h4>
+                    <p>{selectedProject.solution}</p>
+                  </div>
+                )}
+
+                {selectedProject.technicalDecisions &&
+                  selectedProject.technicalDecisions.length >
+                    0 && (
+                    <div className="project-modal__block">
+                      <h4>Decisões técnicas</h4>
+
+                      <ul>
+                        {selectedProject.technicalDecisions.map(
+                          (decision) => (
+                            <li key={decision}>
+                              {decision}
+                            </li>
+                          ),
+                        )}
+                      </ul>
+                    </div>
                   )}
               </div>
 
               <div className="project-modal__stack">
-                <h4>
-                  Tecnologias utilizadas
-                </h4>
+                <h4>Tecnologias</h4>
 
                 <ul>
-                  {selectedProject.techs.map(
+                  {selectedProject.technologies.map(
                     (tech) => (
-                      <li key={tech}>
-                        {tech}
-                      </li>
+                      <li key={tech}>{tech}</li>
                     ),
                   )}
                 </ul>
               </div>
 
-              <div className="project-modal__links">
-                {selectedProject.github &&
-                  selectedProject.github !==
-                    "#" && (
-                    <a
-                      href={
-                        selectedProject.github
-                      }
-                      target="_blank"
-                      rel="noreferrer"
-                    >
-                      Ver código
-                    </a>
+              {modalLinks.length > 0 && (
+                <div className="project-modal__links">
+                  {modalLinks.map(
+                    (link) => (
+                      <a
+                        key={link.label}
+                        href={link.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="button button--secondary"
+                      >
+                        {link.label}
+                      </a>
+                    ),
                   )}
-
-                {selectedProject.link && (
-                  <a
-                    href={selectedProject.link}
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    Abrir projeto
-                  </a>
-                )}
-
-                {selectedProject.video && (
-                  <a
-                    href={selectedProject.video}
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    Ver demonstração
-                  </a>
-                )}
-              </div>
+                </div>
+              )}
             </div>
           </div>
         </div>

@@ -17,7 +17,7 @@
 }
 
 .footer__copyright {
-  color: #aeb2b9;
+  color: var(--color-text-body);
 
   font-size: 0.75rem;
 
@@ -37,9 +37,7 @@
 }
 
 .footer__links a {
-  position: relative;
-
-  color: #aeb2b9;
+  color: var(--color-text-body);
 
   font-size: 0.75rem;
 
@@ -49,16 +47,12 @@
 
   letter-spacing: 0.08em;
 
-  transition:
-    color 0.2s ease,
-    transform 0.2s ease;
+  transition: color 0.2s ease;
 }
 
 .footer__links a:hover,
 .footer__links a:focus-visible {
   color: var(--color-accent);
-
-  transform: translateY(-1px);
 }
 
 @media (max-width: 700px) {

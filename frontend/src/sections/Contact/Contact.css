@@ -1,0 +1,73 @@
+.contact {
+  background: transparent;
+  padding-top: 4.5rem;
+  padding-bottom: 4.5rem;
+  scroll-margin-top: var(--navbar-height);
+}
+
+/*
+  CANAIS DE CONTATO
+  Mesmo formato de linhas da seção Habilidades:
+  rótulo à esquerda, endereço do perfil à direita.
+*/
+
+.contact__channels {
+  max-width: 640px;
+
+  border-bottom: 1px solid var(--color-border);
+}
+
+.contact__channel {
+  display: grid;
+
+  grid-template-columns:
+    200px
+    minmax(0, 1fr);
+
+  align-items: baseline;
+
+  gap: 2rem;
+
+  padding: 1.15rem 0;
+
+  border-top: 1px solid var(--color-border);
+}
+
+.contact__channel-label {
+  color: var(--color-text-secondary);
+
+  font-family: var(--font-heading);
+  font-size: 0.95rem;
+  font-weight: 600;
+
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.contact__channel-link {
+  color: var(--color-accent);
+
+  font-size: 1.02rem;
+  font-weight: 500;
+
+  overflow-wrap: anywhere;
+
+  transition: color 0.2s ease;
+}
+
+.contact__channel-link:hover,
+.contact__channel-link:focus-visible {
+  color: var(--color-accent-hover);
+}
+
+/* MOBILE: rótulo acima do link */
+
+@media (max-width: 650px) {
+  .contact__channel {
+    grid-template-columns: minmax(0, 1fr);
+
+    gap: 0.4rem;
+
+    padding: 1rem 0;
+  }
+}

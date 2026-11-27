@@ -1,51 +1,30 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import "./Navbar.css";
 
 export function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
-  const [isVisible, setIsVisible] = useState(true);
-  const [lastScrollY, setLastScrollY] = useState(0);
 
+  const navRef = useRef<HTMLElement>(null);
+  const toggleRef = useRef<HTMLButtonElement>(null);
+
+  // Escape fecha o menu mobile (listener ativo só com o menu aberto)
   useEffect(() => {
-    function handleScroll() {
-      const currentScrollY = window.scrollY;
+    if (!isOpen) {
+      return;
+    }
 
-      // Na Home / topo do site, a navbar fica sempre visível
-      if (currentScrollY <= 120) {
-        setIsVisible(true);
-        setLastScrollY(currentScrollY);
+    function handleEscape(event: KeyboardEvent) {
+      if (event.key !== "Escape") {
         return;
       }
 
-      // Scroll para baixo: esconde
-      if (currentScrollY > lastScrollY) {
-        setIsVisible(false);
-        setIsOpen(false);
+      // Se o foco estava num link do menu, devolve para o botão do menu
+      if (navRef.current?.contains(document.activeElement)) {
+        toggleRef.current?.focus();
       }
 
-      // Scroll para cima: mostra
-      if (currentScrollY < lastScrollY) {
-        setIsVisible(true);
-      }
-
-      setLastScrollY(currentScrollY);
-    }
-
-    window.addEventListener("scroll", handleScroll, {
-      passive: true,
-    });
-
-    return () => {
-      window.removeEventListener("scroll", handleScroll);
-    };
-  }, [lastScrollY]);
-
-  useEffect(() => {
-    function handleEscape(event: KeyboardEvent) {
-      if (event.key === "Escape") {
-        setIsOpen(false);
-      }
+      setIsOpen(false);
     }
 
     window.addEventListener("keydown", handleEscape);
@@ -53,18 +32,14 @@ export function Navbar() {
     return () => {
       window.removeEventListener("keydown", handleEscape);
     };
-  }, []);
+  }, [isOpen]);
 
   function closeMenu() {
     setIsOpen(false);
   }
 
   return (
-    <header
-      className={`navbar ${
-        isVisible ? "navbar--visible" : "navbar--hidden"
-      }`}
-    >
+    <header className="navbar">
       <div className="container navbar__content">
         <a
           href="#home"
@@ -73,19 +48,12 @@ export function Navbar() {
           aria-label="Ir para o início"
         >
           <span className="navbar__brand-name">
-            JOÃO
-          </span>
-
-          <span className="navbar__brand-separator">
-            |
-          </span>
-
-          <span className="navbar__brand-role">
-            FULL STACK DEVELOPER
+            João Gabriel
           </span>
         </a>
 
         <nav
+          ref={navRef}
           id="primary-navigation"
           className={`navbar__nav ${
             isOpen ? "navbar__nav--open" : ""
@@ -142,13 +110,14 @@ export function Navbar() {
 
         <a
           href="/cv-joao.pdf"
-          className="navbar__cta"
+          className="button button--primary navbar__cta"
           download
         >
-          DOWNLOAD CV
+          Baixar CV
         </a>
 
         <button
+          ref={toggleRef}
           type="button"
           className={`navbar__toggle ${
             isOpen

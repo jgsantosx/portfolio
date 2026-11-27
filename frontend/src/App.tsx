@@ -5,7 +5,7 @@ import { Hero } from "./sections/Hero/Hero";
 import { Skills } from "./sections/Skills/Skills";
 import { Projects } from "./sections/Projects/Projects";
 import { Experience } from "./sections/Experience/Experience";
-import { AboutContact } from "./sections/AboutContact/AboutContact";
+import { Contact } from "./sections/Contact/Contact";
 import { About } from "./sections/About/About";
 
 function App() {
@@ -19,7 +19,7 @@ function App() {
         <Experience />
         <Projects />
         <Skills />
-        <AboutContact />
+        <Contact />
       </main>
       <Footer />
     </>

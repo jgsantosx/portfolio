@@ -9,7 +9,6 @@
   --color-background-deep: #000000;
 
   --color-surface: #111418;
-  --color-surface-light: #161b22;
 
   --color-accent: #f5a623;
   --color-accent-hover: #ffb300;
@@ -17,13 +16,29 @@
   --color-text-primary: #f9fafb;
   --color-text-secondary: #9ca3af;
 
+  /* Texto corrido (parágrafos): um pouco mais claro que o secundário */
+  --color-text-body: #aeb2b9;
+
   --color-border: rgba(156, 163, 175, 0.14);
+
+  /* Borda de controles (botão secundário, botão de fechar do modal) */
+  --color-border-strong: rgba(156, 163, 175, 0.32);
+
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-pill: 999px;
 
   --font-heading: "Oswald", sans-serif;
   --font-body: "Inter", sans-serif;
 
   --navbar-height: 80px;
 }
+
+/*
+  O fundo da página fica só no html: ele pinta o canvas inteiro
+  (inclusive a área de overscroll). body, #root e main herdam
+  visualmente esse fundo, sem repetir a declaração.
+*/
 
 html {
   scroll-behavior: smooth;
@@ -34,8 +49,6 @@ html {
 body {
   min-width: 320px;
   min-height: 100vh;
-
-  background: var(--color-background);
 
   color: var(--color-text-primary);
 
@@ -52,17 +65,15 @@ body {
 
 #root {
   min-height: 100vh;
-
-  background: var(--color-background);
 }
 
-main {
-  background: var(--color-background);
-}
+/*
+  ELEMENTOS DE FORMULÁRIO
+  Herdam a fonte do body (Inter). O body não entra
+  nesta regra: "font: inherit" nele anularia a
+  font-family declarada acima.
+*/
 
-/* ELEMENTOS DE FORMULÁRIO */
-
-body,
 button,
 input,
 textarea {
@@ -78,8 +89,6 @@ h4 {
   font-family: var(--font-heading);
 
   color: var(--color-text-primary);
-
-  text-transform: uppercase;
 
   letter-spacing: 0.02em;
 }
@@ -139,35 +148,100 @@ section[id] {
 }
 
 /*
-  Mantém o fundo contínuo depois do Hero
-  e evita linhas entre as seções.
+  CABEÇALHO DE SEÇÃO
+  Padrão único: título + descrição opcional,
+  alinhados à esquerda, sem elementos decorativos.
 */
 
-main > section:not(.hero) {
-  border-top: 0;
-}
+.section-heading {
+  max-width: 680px;
 
-/* TÍTULO GLOBAL OPCIONAL */
+  margin-bottom: 2.5rem;
+}
 
 .section-title {
-  margin-bottom: 3rem;
+  font-size: clamp(2rem, 1.25rem + 2.5vw, 3rem);
+  font-weight: 700;
 
-  text-align: center;
+  line-height: 1.1;
 
-  font-size: clamp(2rem, 4vw, 3.25rem);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
 }
 
-.section-title::after {
-  content: "";
+.section-description {
+  margin-top: 0.85rem;
 
-  display: block;
+  color: var(--color-text-body);
 
-  width: 70px;
-  height: 2px;
+  font-size: 1.05rem;
+  line-height: 1.7;
+}
 
-  margin: 1rem auto 0;
+/*
+  BOTÕES
+  Dois estilos: primary (CTA) e secondary.
+*/
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 0.4rem;
+
+  min-height: 44px;
+
+  padding: 0 1.25rem;
+
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  font-weight: 700;
+
+  line-height: 1;
+
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+
+  white-space: nowrap;
+
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.button--primary {
+  border-color: var(--color-accent);
 
   background: var(--color-accent);
+
+  color: var(--color-background);
+}
+
+.button--primary:hover,
+.button--primary:focus-visible {
+  border-color: var(--color-accent-hover);
+
+  background: var(--color-accent-hover);
+}
+
+.button--secondary {
+  border-color: var(--color-border-strong);
+
+  background: transparent;
+
+  color: var(--color-text-primary);
+}
+
+.button--secondary:hover,
+.button--secondary:focus-visible {
+  border-color: var(--color-accent);
+
+  color: var(--color-accent);
 }
 
 /* SELEÇÃO DE TEXTO */
@@ -175,7 +249,7 @@ main > section:not(.hero) {
 ::selection {
   background: var(--color-accent);
 
-  color: #050505;
+  color: var(--color-background);
 }
 
 /* ACESSIBILIDADE - FOCO */
@@ -208,6 +282,14 @@ main > section:not(.hero) {
   .section {
     padding: 3.5rem 0;
   }
+
+  .section-heading {
+    margin-bottom: 2rem;
+  }
+
+  .section-description {
+    font-size: 1rem;
+  }
 }
 
 /* MOVIMENTO REDUZIDO */
@@ -215,5 +297,9 @@ main > section:not(.hero) {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  .button {
+    transition: none;
   }
 }

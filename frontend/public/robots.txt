@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://portfoliojoao.forgedevapps.com/sitemap.xml
